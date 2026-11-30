@@ -439,7 +439,7 @@ libwacom_parse_stylus_keyfile(WacomDeviceDatabase *db,
 			      const char *path,
 			      AliasStatus handle_aliases)
 {
-	g_autoptr(GKeyFile) keyfile;
+	g_autoptr(GKeyFile) keyfile = NULL;
 	g_autoptr(GError) error = NULL;
 	g_auto(GStrv) groups = NULL;
 	gboolean rc;
@@ -1606,7 +1606,7 @@ LIBWACOM_EXPORT WacomDeviceDatabase *
 libwacom_database_new_for_path(const char *datadir)
 {
 	WacomDeviceDatabase *db;
-	g_auto(GStrv) paths;
+	g_auto(GStrv) paths = NULL;
 
 	paths = g_strsplit(datadir, ":", 0);
 	db = database_new_for_paths(paths);

@@ -214,7 +214,7 @@ client_query_by_subsystem_and_device_file(GUdevClient *client,
 					  const char *path)
 {
 	GList *l;
-	g_autoptr(GList) devices;
+	g_autoptr(GList) devices = NULL;
 	GUdevDevice *ret = NULL;
 
 	devices = g_udev_client_query_by_subsystem(client, subsystem);

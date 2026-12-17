@@ -1,0 +1,17 @@
+# CUBE TK.Xie-V01.07-1219 touchscreen/pen sensor present in the
+# Juno Computers Juno Tab 4 WiFi
+#
+# sysinfo.FJUcWUHeq9
+# https://github.com/linuxwacom/wacom-hid-descriptors/issues/662
+
+[Device]
+Name=CUBE TK.Xie-V01.07-1219
+ModelName=
+DeviceMatch=usb|4451|1982
+Class=ISDV4
+IntegratedIn=Display;System
+Styli=@generic-no-eraser;
+
+[Features]
+Stylus=true
+Touch=true

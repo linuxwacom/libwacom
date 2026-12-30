@@ -75,7 +75,7 @@ def pytest_generate_tests(metafunc):
                     continue
 
                 bus, vid, pid = match.split("|")[:3]  # skip the name part of the match
-                if bus not in ["usb", "bluetooth"]:
+                if bus not in ["usb", "bluetooth", "spi"]:
                     continue
 
                 try:
@@ -89,6 +89,8 @@ def pytest_generate_tests(metafunc):
                     bus = 0x3
                 elif bus == "bluetooth":
                     bus = 0x5
+                elif bus == "spi":
+                    bus = 0x1C
 
                 class Tablet:
                     def __init__(self, name, bus, vid, pid, is_touchscreen=False):

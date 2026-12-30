@@ -165,6 +165,10 @@ get_bus_vid_pid(GUdevDevice *device,
 		*bus = WBUSTYPE_I2C;
 		retval = TRUE;
 		break;
+	case 28:
+		*bus = WBUSTYPE_SPI;
+		retval = TRUE;
+		break;
 	}
 
 out:
@@ -758,10 +762,8 @@ libwacom_new_from_builder(const WacomDeviceDatabase *db,
 		ret = fallback_or_device(db, device, builder->device_name, fallback);
 	} else {
 		WacomBusType all_busses[] = {
-			WBUSTYPE_USB,
-			WBUSTYPE_I2C,
-			WBUSTYPE_BLUETOOTH,
-			WBUSTYPE_UNKNOWN,
+			WBUSTYPE_USB,       WBUSTYPE_I2C,     WBUSTYPE_SPI,
+			WBUSTYPE_BLUETOOTH, WBUSTYPE_UNKNOWN,
 		};
 		WacomBusType fixed_bus[] = {
 			builder->bus,
@@ -1143,6 +1145,9 @@ print_match(int fd,
 		break;
 	case WBUSTYPE_I2C:
 		bus_name = "i2c";
+		break;
+	case WBUSTYPE_SPI:
+		bus_name = "spi";
 		break;
 	case WBUSTYPE_UNKNOWN:
 		bus_name = "unknown";
@@ -1768,6 +1773,7 @@ libwacom_stylus_get_for_id(const WacomDeviceDatabase *db,
 	case GENERIC_PEN_NO_ERASER:
 	case GENERIC_PEN_3BTN_WITH_ERASER:
 	case GENERIC_ERASER_3BTN:
+	case GENERIC_PEN_NO_ERASER_TILT:
 		id.vid = 0;
 		break;
 	}

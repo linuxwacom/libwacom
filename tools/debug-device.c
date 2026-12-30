@@ -117,6 +117,8 @@ device_from_device_match(WacomDeviceDatabase *db,
 		bustype = WBUSTYPE_BLUETOOTH;
 	else if (g_str_equal(parts[0], "i2c"))
 		bustype = WBUSTYPE_I2C;
+	else if (g_str_equal(parts[0], "spi"))
+		bustype = WBUSTYPE_SPI;
 	else {
 		fprintf(stderr, "Unknown bus type %s\n", parts[0]);
 		return NULL;
@@ -188,6 +190,9 @@ handle_device(WacomDeviceDatabase *db,
 			break;
 		case WBUSTYPE_I2C:
 			busstr = "I2C";
+			break;
+		case WBUSTYPE_SPI:
+			busstr = "SPI";
 			break;
 		}
 		func(libwacom_get_bustype, "%s", busstr);

@@ -388,6 +388,12 @@ setup_emr_tests(const WacomStylus *stylus)
 		add_test(stylus, test_distance);
 		add_test(stylus, test_tilt);
 		break;
+	case 0xffffa: /* GENERIC_PEN_NO_ERASER_TILT */
+		add_test(stylus, test_generic);
+		add_test(stylus, test_pressure);
+		add_test(stylus, test_no_distance);
+		add_test(stylus, test_tilt);
+		break;
 	case 0x006:
 	case 0x096:
 	case 0x097:

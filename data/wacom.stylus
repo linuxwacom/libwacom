@@ -26,6 +26,14 @@ Axes=Pressure;
 Type=General
 IsGenericStylus=true
 
+[0x0:0xffffa]
+Name=General Pen with Tilt and no Eraser
+Group=generic-no-eraser-tilt
+Buttons=2
+Axes=Tilt;Pressure;
+Type=General
+IsGenericStylus=true
+
 # Used by e.g. Huion devices
 [0x0:0xffffb]
 Name=General 3 Button Pen

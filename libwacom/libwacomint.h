@@ -49,6 +49,7 @@ enum GenericStylus {
 	GENERIC_PEN_NO_ERASER = 0xffffd,
 	GENERIC_ERASER_3BTN = 0xffffc,
 	GENERIC_PEN_3BTN_WITH_ERASER = 0xffffb,
+	GENERIC_PEN_NO_ERASER_TILT = 0xffffa,
 };
 
 enum WacomFeature {

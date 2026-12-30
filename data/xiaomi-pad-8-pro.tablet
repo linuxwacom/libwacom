@@ -1,0 +1,16 @@
+# Novatek NT36532E SPI digitizer, as reported by the Linux input driver.
+# Both pens share the digitizer's IDs; the driver reports the connected model.
+
+[Device]
+Name=Xiaomi Pad 8 Pro
+ModelName=piano
+DeviceMatch=spi|0603|6532|Novatek Focus Pen;spi|0603|6532|Novatek Focus Pen Pro;
+Class=ISDV4
+Width=239
+Height=163
+IntegratedIn=Display;System
+Styli=@generic-no-eraser-tilt;
+
+[Features]
+Stylus=true
+Touch=false

@@ -762,11 +762,8 @@ libwacom_new_from_builder(const WacomDeviceDatabase *db,
 		ret = fallback_or_device(db, device, builder->device_name, fallback);
 	} else {
 		WacomBusType all_busses[] = {
-			WBUSTYPE_USB,
-			WBUSTYPE_I2C,
-			WBUSTYPE_SPI,
-			WBUSTYPE_BLUETOOTH,
-			WBUSTYPE_UNKNOWN,
+			WBUSTYPE_USB,       WBUSTYPE_I2C,     WBUSTYPE_SPI,
+			WBUSTYPE_BLUETOOTH, WBUSTYPE_UNKNOWN,
 		};
 		WacomBusType fixed_bus[] = {
 			builder->bus,

@@ -141,6 +141,9 @@ tablet_print_yaml(gpointer data,
 	case WBUSTYPE_I2C:
 		bus = "i2c";
 		break;
+	case WBUSTYPE_SPI:
+		bus = "spi";
+		break;
 	default:
 		break;
 	}

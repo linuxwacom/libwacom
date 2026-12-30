@@ -80,6 +80,9 @@ print_device_info(WacomDevice *device,
 			case WBUSTYPE_I2C:
 				bus = "i2c";
 				break;
+			case WBUSTYPE_SPI:
+				bus = "spi";
+				break;
 			default:
 				break;
 			}
@@ -161,6 +164,9 @@ main(int argc,
 
 	for (p = list; *p; p++)
 		print_device_info((WacomDevice *)*p, WBUSTYPE_I2C, output_format);
+
+	for (p = list; *p; p++)
+		print_device_info((WacomDevice *)*p, WBUSTYPE_SPI, output_format);
 
 	for (p = list; *p; p++)
 		print_device_info((WacomDevice *)*p, WBUSTYPE_SERIAL, output_format);

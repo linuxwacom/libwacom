@@ -65,6 +65,7 @@ class HWDBFile:
         bustypes = {
             "usb": "0003",
             "bluetooth": "0005",
+            "spi": "001C",
         }
         # serial devices have their own rules, so we skip anything that
         # doesn't have straight conversion

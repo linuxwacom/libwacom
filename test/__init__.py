@@ -338,6 +338,7 @@ class LibWacom:
         _Enum(name="WBUSTYPE_SERIAL", value=2),
         _Enum(name="WBUSTYPE_BLUETOOTH", value=3),
         _Enum(name="WBUSTYPE_I2C", value=4),
+        _Enum(name="WBUSTYPE_SPI", value=5),
         _Enum(name="WACOM_DEVICE_INTEGRATED_NONE", value=0),
         _Enum(name="WACOM_DEVICE_INTEGRATED_DISPLAY", value=1),
         _Enum(name="WACOM_DEVICE_INTEGRATED_SYSTEM", value=2),
@@ -417,6 +418,7 @@ class WacomBustype(enum.IntEnum):
     USB = 0x1
     I2C = 0x2
     BLUETOOTH = 0x3
+    SPI = 0x5
 
 
 class WacomMatch:
@@ -586,6 +588,7 @@ class WacomStylus:
         PEN_NO_ERASER = 0xFFFFD
         ERASER_3BTN = 0xFFFFC
         PEN_3BTN_WITH_ERASER = 0xFFFFB
+        PEN_NO_ERASER_TILT = 0xFFFFA
 
     def __init__(self, stylus):
         self.stylus = stylus
